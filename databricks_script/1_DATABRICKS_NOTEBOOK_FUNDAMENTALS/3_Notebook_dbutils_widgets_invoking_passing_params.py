@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC #Learn about DBUtils
 # MAGIC 1. Learn about dbutils functions (first cut)

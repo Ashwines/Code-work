@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC ### Notebook to create and load data into databricks volume
 
@@ -18,21 +22,31 @@ dbutils.fs.put("/Volumes/workspace/default/mobile_metrics/mobile_os_usage.csv", 
 # COMMAND ----------
 
 # MAGIC %fs
-# MAGIC ls /Volumes/workspace/default/volume1/mobile_os_usage.csv
+# MAGIC ls /Volumes/workspace/default/mobile_metrics/mobile_os_usage.csv
 
 # COMMAND ----------
 
-# MAGIC %fs head /Volumes/workspace/default/volume1/mobile_os_usage.csv
+# MAGIC %fs head /Volumes/workspace/default/mobile_metrics/mobile_os_usage.csv
 
 # COMMAND ----------
 
-spark.read.csv("/Volumes/workspace/default/volume1/mobile_os_usage.csv").write.saveAsTable("mobile_os_usage")
+# DBTITLE 1,Write CSV to mobile_os_usage table
+df_mobile = (
+    spark.read
+    .option("header", "true")
+    .option("inferSchema", "true")
+    .csv("/Volumes/workspace/default/mobile_metrics/mobile_os_usage.csv")
+    .withColumnRenamed("Mobile Operating System", "mobile_operating_system")
+    .withColumnRenamed("Percent of Usage", "percent_of_usage")
+)
+
+df_mobile.write.mode("overwrite").saveAsTable("mobile_os_usage")
 
 # COMMAND ----------
 
 # MAGIC %matplotlib inline
 # MAGIC import pandas as pd
-# MAGIC df = pd.read_csv("/Volumes/workspace/default/volume1/mobile_os_usage.csv")
+# MAGIC df = pd.read_csv("/Volumes/workspace/default/mobile_metrics/mobile_os_usage.csv")
 # MAGIC df.plot(kind="bar", x=df.columns[0])
 # MAGIC
 
